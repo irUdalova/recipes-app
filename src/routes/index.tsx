@@ -1,5 +1,3 @@
-import App from "../App";
-
 export const Route = createFileRoute({
   component: Index,
 });
@@ -7,7 +5,9 @@ export const Route = createFileRoute({
 function Index() {
   return (
     <div className="p-2">
-      <App />
+      <div>
+        <h1>Recipes app</h1>
+      </div>
     </div>
   );
 }
