@@ -68,7 +68,7 @@ export async function getRecipe(recipeId: string): Promise<TRecipe> {
   return data.meals[0];
 }
 
-const getRecipeQueryOptions = (recipeId: string) =>
+export const getRecipeQueryOptions = (recipeId: string) =>
   queryOptions<TRecipe>({
     queryKey: ["recipe", recipeId],
     queryFn: () => getRecipe(recipeId),

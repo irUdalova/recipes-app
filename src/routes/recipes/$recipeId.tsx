@@ -12,8 +12,8 @@ export const Route = createFileRoute({
 
 function Recipe() {
   const { recipeId } = Route.useParams();
-  console.log("recipeId", recipeId);
-  const { data: recipe } = useQuery(getRecipeQueryOptions(recipeId));
+  const { data: recipe, isLoading } = useQuery(getRecipeQueryOptions(recipeId));
+  if (isLoading) return <div>Loading...</div>;
 
   return (
     <>

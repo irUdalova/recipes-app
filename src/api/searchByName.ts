@@ -16,7 +16,6 @@ const searchByNameQueryOptions = (name: string = "") =>
   queryOptions<TRecipe[]>({
     queryKey: ["searchByName", name],
     queryFn: () => searchByName(name),
-    // enabled: !!name,
   });
 
 export default searchByNameQueryOptions;
