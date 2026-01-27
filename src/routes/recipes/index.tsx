@@ -10,6 +10,8 @@ import { useLikedRecipes } from "../../hooks/useLikedRecipes";
 import { Recipe } from "../../components/Recipe";
 import { Pagination } from "../../components/Pagination";
 import type { TRecipeData } from "../../hooks/useRecipes";
+import { Input } from "../../components/Input";
+import useDebounce from "../../hooks/useDebounce";
 
 export const Route = createFileRoute({
   validateSearch: (search) => searchParametersSchema.parse(search),
@@ -25,13 +27,15 @@ const searchParametersSchema = z.object({
 function Recipes() {
   const navigate = Route.useNavigate();
   const { query, category: categorySearch, page } = Route.useSearch();
+  const isSearchMode = Boolean(query);
+  const debouncedSearchValue = useDebounce(query, 1000);
 
   //to control likes
   const likedRecipes = useLikedRecipes();
 
   const { data: allCategories } = useQuery(getAllCategoriesQueryOptions);
   const { data: searchRecipes } = useQuery({
-    ...searchByNameQueryOptions(query),
+    ...searchByNameQueryOptions(debouncedSearchValue),
     enabled: !categorySearch,
   });
 
@@ -65,11 +69,46 @@ function Recipes() {
           <h1 className="mb-8 text-3xl font-bold text-gray-900">
             Explore Recipes
           </h1>
+          {/* Search */}
+          <div className="relative mb-8">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="absolute top-1/2 left-3 h-5 w-5 -translate-y-1/2 transform text-gray-400"
+            >
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+
+            <Input
+              type="text"
+              placeholder="Search recipes..."
+              value={isSearchMode ? query : ""}
+              onChange={(e) => {
+                navigate({
+                  search: {
+                    query: e.target.value,
+                    page: 1,
+                  },
+                });
+              }}
+              className="py-3 pl-10 text-lg"
+            />
+          </div>
+
           {/* Category Filters */}
           <div className="mb-8 flex flex-wrap gap-4">
             {
               <Button
                 variant={categorySearch ? "outline" : "active"}
+                className={`transition ${isSearchMode ? "opacity-30 hover:opacity-100" : "opacity-100"} `}
                 onClick={() =>
                   navigate({
                     to: "/recipes",
@@ -86,13 +125,13 @@ function Recipes() {
                   variant={
                     categorySearch === item.strCategory ? "active" : "outline"
                   }
+                  className={`transition ${isSearchMode ? "opacity-30 hover:opacity-100" : "opacity-100"} `}
                   onClick={() => {
                     navigate({
-                      search: (prev) => ({
-                        ...prev,
+                      search: {
                         category: item.strCategory,
                         page: 1,
-                      }),
+                      },
                     });
                   }}
                 >
@@ -103,6 +142,12 @@ function Recipes() {
           <pre>
             {/* {JSON.stringify({ query, category: categorySearch, page }, null, 2)} */}
           </pre>
+          {query && (
+            <div className="mb-8">
+              Search results for
+              <span className="pl-2 font-bold text-emerald-600">"{query}"</span>
+            </div>
+          )}
           <div className="mb-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {currentRecipes &&
               currentRecipes.map((item) => (
