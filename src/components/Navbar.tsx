@@ -1,20 +1,24 @@
 import { Link } from "@tanstack/react-router";
 import { useLocation } from "@tanstack/react-router";
+import { Button } from "./Button";
+import { useState } from "react";
+import { Icon } from "./Icon";
 
 const navigation = [
   { name: "Home", href: "/" },
   { name: "Recipes", href: "/recipes" },
-  { name: "About", href: "/about" },
+  { name: "My Cookbook", href: "/mycookbook" },
 ];
 
 export function Navbar() {
   const pathname = useLocation({
     select: (location) => location.pathname,
   });
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <nav className="border-b border-gray-200 bg-white shadow-sm">
-      <div className="mx-auto max-w-6xl px-4">
+    <nav className="border-b border-gray-200 bg-white px-4 shadow-sm">
+      <div className="mx-auto max-w-6xl">
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2">
@@ -37,17 +41,6 @@ export function Navbar() {
           </Link>
 
           {/* Desktop Navigation */}
-          {/* <div className="hidden items-center gap-8 md:flex">
-            <Link to="/" className="[&.active]:font-bold">
-              Home
-            </Link>
-            <Link to="/recipes" className="[&.active]:font-bold">
-              Recipes
-            </Link>
-            <Link to="/about" className="[&.active]:font-bold">
-              About
-            </Link>
-          </div> */}
           <div className="hidden items-center gap-8 md:flex">
             {navigation.map((item) => (
               <Link
@@ -61,7 +54,44 @@ export function Navbar() {
               </Link>
             ))}
           </div>
+
+          {/* Mobile menu button */}
+          <div className="md:hidden">
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            >
+              {mobileMenuOpen ? (
+                <Icon name="close" className="h-6 w-6" size="24" />
+              ) : (
+                <Icon name="menu" className="h-6 w-6" size="24" />
+              )}
+            </Button>
+          </div>
         </div>
+
+        {/* Mobile Navigation */}
+        {mobileMenuOpen && (
+          <div className="border-t border-gray-200 py-4 md:hidden">
+            <div className="flex flex-col gap-4">
+              {navigation.map((item) => (
+                <Link
+                  key={item.name}
+                  to={item.href}
+                  className={`text-sm font-medium transition-colors hover:text-emerald-600 ${
+                    pathname === item.href
+                      ? "text-emerald-600"
+                      : "text-gray-700"
+                  }`}
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  {item.name}
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </nav>
   );

@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Button } from "./Button";
 import { useRecipes, type RecepieCardParam } from "../hooks/useRecipes";
 import { LikeButton } from "./LikeButton";
+import { RecipeImage } from "./RecipeImage";
 
 export function Recipe({ recipeData, likedRecipes }: RecepieCardParam) {
   const { isLiked, toggleLike } = likedRecipes;
@@ -12,13 +13,13 @@ export function Recipe({ recipeData, likedRecipes }: RecepieCardParam) {
   return (
     <>
       {recipe && (
-        <div className="text-card-foreground overflow-hidden rounded-lg border border-gray-300 bg-white shadow-md transition-shadow hover:shadow-lg">
+        <div className="overflow-hidden rounded-lg border border-gray-300 bg-white text-gray-900 shadow-md transition-shadow hover:shadow-lg">
           <div className="relative aspect-video">
-            <img
-              alt={recipe.strMeal}
-              className="h-full w-full object-cover"
-              src={recipe.strMealThumb}
-            ></img>
+            <RecipeImage
+              path={recipe.strMealThumb}
+              className={"h-full w-full object-cover"}
+              title={recipe.strMeal}
+            />
           </div>
 
           <div className="p-4">

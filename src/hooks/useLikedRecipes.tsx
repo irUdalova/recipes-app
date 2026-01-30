@@ -1,3 +1,4 @@
+import React from "react";
 import { useState } from "react";
 
 const STORAGE_KEY = "likedRecipes";
@@ -29,3 +30,27 @@ export function useLikedRecipes() {
 
   return { liked, isLiked, toggleLike };
 }
+
+//CONTEXT for the liked recipes - one source of true is the local storage
+const LikedRecipesContext = React.createContext<ReturnType<
+  typeof useLikedRecipes
+> | null>(null);
+
+export const LikedRecipesProvider = ({
+  children,
+}: {
+  children: React.ReactNode;
+}) => {
+  const likedRecipes = useLikedRecipes();
+  return (
+    <LikedRecipesContext.Provider value={likedRecipes}>
+      {children}
+    </LikedRecipesContext.Provider>
+  );
+};
+
+export const useLikedRecipesContext = () => {
+  const context = React.useContext(LikedRecipesContext);
+  if (!context) throw new Error("Missing LikedRecipesProvider");
+  return context;
+};

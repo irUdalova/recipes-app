@@ -11,14 +11,14 @@
 import type { CreateFileRoute, FileRoutesByPath } from '@tanstack/react-router'
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as AboutRouteImport } from './routes/about'
+import { Route as MycookbookRouteImport } from './routes/mycookbook'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as RecipesIndexRouteImport } from './routes/recipes/index'
 import { Route as RecipesRecipeIdRouteImport } from './routes/recipes/$recipeId'
 
-const AboutRoute = AboutRouteImport.update({
-  id: '/about',
-  path: '/about',
+const MycookbookRoute = MycookbookRouteImport.update({
+  id: '/mycookbook',
+  path: '/mycookbook',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -39,34 +39,34 @@ const RecipesRecipeIdRoute = RecipesRecipeIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/about': typeof AboutRoute
+  '/mycookbook': typeof MycookbookRoute
   '/recipes/$recipeId': typeof RecipesRecipeIdRoute
   '/recipes': typeof RecipesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/about': typeof AboutRoute
+  '/mycookbook': typeof MycookbookRoute
   '/recipes/$recipeId': typeof RecipesRecipeIdRoute
   '/recipes': typeof RecipesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/about': typeof AboutRoute
+  '/mycookbook': typeof MycookbookRoute
   '/recipes/$recipeId': typeof RecipesRecipeIdRoute
   '/recipes/': typeof RecipesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/recipes/$recipeId' | '/recipes'
+  fullPaths: '/' | '/mycookbook' | '/recipes/$recipeId' | '/recipes'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/recipes/$recipeId' | '/recipes'
-  id: '__root__' | '/' | '/about' | '/recipes/$recipeId' | '/recipes/'
+  to: '/' | '/mycookbook' | '/recipes/$recipeId' | '/recipes'
+  id: '__root__' | '/' | '/mycookbook' | '/recipes/$recipeId' | '/recipes/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AboutRoute: typeof AboutRoute
+  MycookbookRoute: typeof MycookbookRoute
   RecipesRecipeIdRoute: typeof RecipesRecipeIdRoute
   RecipesIndexRoute: typeof RecipesIndexRoute
 }
@@ -80,11 +80,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/about': {
-      id: '/about'
-      path: '/about'
-      fullPath: '/about'
-      preLoaderRoute: typeof AboutRouteImport
+    '/mycookbook': {
+      id: '/mycookbook'
+      path: '/mycookbook'
+      fullPath: '/mycookbook'
+      preLoaderRoute: typeof MycookbookRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/recipes/$recipeId': {
@@ -113,13 +113,13 @@ declare module './routes/index' {
     FileRoutesByPath['/']['fullPath']
   >
 }
-declare module './routes/about' {
+declare module './routes/mycookbook' {
   const createFileRoute: CreateFileRoute<
-    '/about',
-    FileRoutesByPath['/about']['parentRoute'],
-    FileRoutesByPath['/about']['id'],
-    FileRoutesByPath['/about']['path'],
-    FileRoutesByPath['/about']['fullPath']
+    '/mycookbook',
+    FileRoutesByPath['/mycookbook']['parentRoute'],
+    FileRoutesByPath['/mycookbook']['id'],
+    FileRoutesByPath['/mycookbook']['path'],
+    FileRoutesByPath['/mycookbook']['fullPath']
   >
 }
 declare module './routes/recipes/$recipeId' {
@@ -143,7 +143,7 @@ declare module './routes/recipes/index' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AboutRoute: AboutRoute,
+  MycookbookRoute: MycookbookRoute,
   RecipesRecipeIdRoute: RecipesRecipeIdRoute,
   RecipesIndexRoute: RecipesIndexRoute,
 }

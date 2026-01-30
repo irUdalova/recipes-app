@@ -10,19 +10,6 @@ export const Route = createRootRoute({
       <div className="flex min-h-screen flex-col">
         <main className="flex-1">
           <Navbar />
-          {/* <div className="flex justify-center gap-2 bg-gray-200 p-2">
-          <Link to="/" className="[&.active]:font-bold">
-            Home
-          </Link>{" "}
-          <Link to="/recipes" className="[&.active]:font-bold">
-            Recipes
-          </Link>
-          <Link to="/about" className="[&.active]:font-bold">
-            About
-          </Link>
-        </div> */}
-
-          {/* <hr /> */}
           <Outlet />
           {/* <TanStackRouterDevtools /> */}
           <ReactQueryDevtools />

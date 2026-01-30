@@ -1,6 +1,6 @@
 import React from "react";
 
-type ButtonVariant = "default" | "active" | "outline" | "secondary";
+type ButtonVariant = "default" | "active" | "outline" | "secondary" | "ghost";
 
 type ButtonSize = "default" | "sm" | "lg" | "icon";
 
@@ -16,6 +16,7 @@ const variantStyles: Record<ButtonVariant, string> = {
   outline:
     "bg-white border border-gray-300 hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-300",
   secondary: "bg-white border border-gray-300 hover:bg-gray-100",
+  ghost: "hover:bg-gray-100",
 };
 
 const sizeStyles: Record<ButtonSize, string> = {

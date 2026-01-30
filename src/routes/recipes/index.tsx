@@ -6,7 +6,7 @@ import filterByCategoryQueryOptions from "../../api/filterByCategory";
 import * as z from "zod";
 import searchByNameQueryOptions from "../../api/searchByName";
 import { Button } from "../../components/Button";
-import { useLikedRecipes } from "../../hooks/useLikedRecipes";
+import { useLikedRecipesContext } from "../../hooks/useLikedRecipes";
 import { Recipe } from "../../components/Recipe";
 import { Pagination } from "../../components/Pagination";
 import type { TRecipeData } from "../../hooks/useRecipes";
@@ -31,7 +31,7 @@ function Recipes() {
   const debouncedSearchValue = useDebounce(query, 1000);
 
   //to control likes
-  const likedRecipes = useLikedRecipes();
+  const likedRecipes = useLikedRecipesContext();
 
   const { data: allCategories } = useQuery(getAllCategoriesQueryOptions);
   const { data: searchRecipes } = useQuery({
@@ -49,7 +49,7 @@ function Recipes() {
   const recipes = categorySearch ? filterRecipes : searchRecipes;
 
   // pagination data
-  const recipesPerPage = 6;
+  const recipesPerPage = 12;
   const currentPage = page ? page : 1;
 
   let currentRecipes: TRecipeData[] = [];
@@ -168,7 +168,6 @@ function Recipes() {
                   page: current,
                 }),
               });
-              window.scrollTo({ top: 0, behavior: "smooth" });
             }}
           />
         </div>

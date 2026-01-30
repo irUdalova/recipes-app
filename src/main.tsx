@@ -5,12 +5,14 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 // Import the generated route tree
 import { routeTree } from "./routeTree.gen";
 import "./index.css";
+import { LikedRecipesProvider } from "./hooks/useLikedRecipes";
 // import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 
 // Create a new router instance
 const router = createRouter({
   routeTree,
   trailingSlash: "never",
+  scrollRestoration: true,
 });
 
 // Register the router instance for type safety
@@ -29,7 +31,9 @@ if (!rootElement.innerHTML) {
   root.render(
     <StrictMode>
       <QueryClientProvider client={queryClient}>
-        <RouterProvider router={router} />
+        <LikedRecipesProvider>
+          <RouterProvider router={router} />
+        </LikedRecipesProvider>
       </QueryClientProvider>
     </StrictMode>,
   );
