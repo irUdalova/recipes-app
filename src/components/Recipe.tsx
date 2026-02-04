@@ -4,7 +4,12 @@ import { useRecipes, type RecepieCardParam } from "../hooks/useRecipes";
 import { LikeButton } from "./LikeButton";
 import { RecipeImage } from "./RecipeImage";
 
-export function Recipe({ recipeData, likedRecipes }: RecepieCardParam) {
+export function Recipe({
+  recipeData,
+  likedRecipes,
+  onMouseEnter,
+  onMouseLeave,
+}: RecepieCardParam) {
   const { isLiked, toggleLike } = likedRecipes;
   const { data: recipe, isLoading } = useRecipes(recipeData);
 
@@ -13,7 +18,11 @@ export function Recipe({ recipeData, likedRecipes }: RecepieCardParam) {
   return (
     <>
       {recipe && (
-        <div className="overflow-hidden rounded-lg border border-gray-300 bg-white text-gray-900 shadow-md transition-shadow hover:shadow-lg">
+        <div
+          className="overflow-hidden rounded-lg border border-gray-300 bg-white text-gray-900 shadow-md transition-shadow hover:shadow-lg"
+          onMouseEnter={onMouseEnter}
+          onMouseLeave={onMouseLeave}
+        >
           <div className="relative aspect-video">
             <RecipeImage
               path={recipe.strMealThumb}

@@ -8,6 +8,8 @@ export type TRecipeData = TRecipe | Tmeals;
 export type RecepieCardParam = {
   recipeData: TRecipeData;
   likedRecipes: ReturnType<typeof useLikedRecipes>;
+  onMouseEnter?: React.MouseEventHandler<HTMLDivElement>;
+  onMouseLeave?: React.MouseEventHandler<HTMLDivElement>;
 };
 
 function isFullRecipe(meal: TRecipe | Tmeals): meal is TRecipe {
