@@ -7,11 +7,11 @@ import * as z from "zod";
 import searchByNameQueryOptions from "../../api/searchByName";
 import { Button } from "../../components/Button";
 import { useLikedRecipesContext } from "../../hooks/useLikedRecipes";
-import { Recipe } from "../../components/Recipe";
 import { Pagination } from "../../components/Pagination";
 import type { TRecipeData } from "../../hooks/useRecipes";
 import { Input } from "../../components/Input";
 import useDebounce from "../../hooks/useDebounce";
+import { Recipe } from "../../components/recipe";
 
 export const Route = createFileRoute({
   validateSearch: (search) => searchParametersSchema.parse(search),
@@ -38,9 +38,6 @@ function Recipes() {
     ...searchByNameQueryOptions(debouncedSearchValue),
     enabled: !categorySearch,
   });
-
-  // if (isLoadingCategories) return <div>Loading...</div>;
-  // if (isLoadingRecipes) return <div>Loading...</div>;
 
   const { data: filterRecipes } = useQuery(
     filterByCategoryQueryOptions(categorySearch),
@@ -139,9 +136,7 @@ function Recipes() {
                 </Button>
               ))}
           </div>
-          <pre>
-            {/* {JSON.stringify({ query, category: categorySearch, page }, null, 2)} */}
-          </pre>
+
           {query && (
             <div className="mb-8">
               Search results for

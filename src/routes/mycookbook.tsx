@@ -3,9 +3,9 @@ import { useLikedRecipesContext } from "../hooks/useLikedRecipes";
 import getRecipeQueryOptions from "../api/getRecipe";
 import { Icon } from "../components/Icon";
 import { Button } from "../components/Button";
-import { Recipe } from "../components/Recipe";
 import { useState } from "react";
-import { extractIngredients } from "../helper/normalizeData";
+import { extractIngredients, type Ingredient } from "../helper/normalizeData";
+import { Recipe } from "../components/recipe";
 
 export const Route = createFileRoute({
   component: MyCookbook,
@@ -26,12 +26,19 @@ function MyCookbook() {
   //   { data, isLoading, error }, ...
   // ]
 
-  const normilizedRecipeData = recipeQueries.map((query) => {
-    if (query.data) {
-      const normIngridients = extractIngredients(query.data);
-      return { recipeID: query.data?.idMeal, ingredients: normIngridients };
-    }
-  });
+  const normalizedRecipeData = recipeQueries
+    .map((query) => {
+      if (!query.data) return null;
+
+      return {
+        recipeID: query.data.idMeal,
+        ingredients: extractIngredients(query.data),
+      };
+    })
+    .filter(
+      (item): item is { recipeID: string; ingredients: Ingredient[] } =>
+        item !== null,
+    );
 
   // Aggregate ingredients from all recipes
   const aggregateIngredients = () => {
@@ -40,7 +47,7 @@ function MyCookbook() {
       { amount: string; highlighted: boolean }
     >();
 
-    normilizedRecipeData.forEach((item) => {
+    normalizedRecipeData.forEach((item) => {
       const isHighlighted = hoveredRecipe === item?.recipeID;
       item?.ingredients.forEach((ingredient) => {
         if (ingredientMap.has(ingredient.name)) {

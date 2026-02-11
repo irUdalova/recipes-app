@@ -1,7 +1,7 @@
 import React from "react";
 import { Icon } from "./Icon";
 
-type LikeButtonVariant = "default" | "liked";
+type LikeButtonVariant = "default" | "light" | "liked";
 
 type LikeButtonSize = "default" | "lg";
 
@@ -12,6 +12,7 @@ const baseStyles =
 
 const variantStyles: Record<LikeButtonVariant, string> = {
   default: "bg-gray-600 text-primary-foreground hover:bg-gray-700",
+  light: "bg-white hover:bg-gray-100",
   liked:
     "bg-emerald-600 text-white hover:bg-emerald-700 focus-visible:ring-emerald-300",
 };
@@ -32,6 +33,7 @@ export interface LikeButtonProps
 export const LikeButton = React.forwardRef<HTMLButtonElement, LikeButtonProps>(
   function LikeButton(
     {
+      variant = "default",
       size = "default",
       className = "",
       type = "button",
@@ -41,15 +43,20 @@ export const LikeButton = React.forwardRef<HTMLButtonElement, LikeButtonProps>(
     },
     ref,
   ) {
-    const variant = isLiked ? "liked" : "default";
+    const btnVariant = isLiked ? "liked" : variant;
     return (
       <button
         ref={ref}
         type={type}
-        className={`${baseStyles} ${variantStyles[variant]} ${sizeStyles[size]} ${className}`}
+        className={`${baseStyles} ${variantStyles[btnVariant]} ${sizeStyles[size]} ${className}`}
         {...props}
       >
-        <Icon name="favorite" className="text-white" filled={isLiked} />
+        {btnVariant === "light" ? (
+          <Icon name="favorite" className="text-gray-600" filled={true} />
+        ) : (
+          <Icon name="favorite" className="text-white" filled={isLiked} />
+        )}
+
         {showText ? (
           <span className="px-1 text-white">
             {isLiked ? "Added to My Cookbook" : "Add to My Cookbook"}

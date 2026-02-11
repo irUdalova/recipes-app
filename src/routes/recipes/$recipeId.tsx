@@ -59,7 +59,7 @@ function Recipe() {
             <div className="mb-8 aspect-video overflow-hidden rounded-lg">
               <RecipeImage
                 path={recipe.strMealThumb}
-                className={"h-full w-full object-cover"}
+                className={"h-full w-full border border-gray-300 object-cover"}
                 title={recipe.strMeal}
               />
             </div>
@@ -82,17 +82,20 @@ function Recipe() {
                     Ingredients
                   </h2>
                   <ul className="space-y-3">
-                    {recipeIngredients?.map((ingredient, index) => (
-                      <li
-                        key={index}
-                        className="flex items-center justify-between border-b border-gray-100 py-2 last:border-b-0"
-                      >
-                        <span className="text-gray-900">{ingredient.name}</span>
-                        <span className="text-gray-600">
-                          {ingredient.measure}
-                        </span>
-                      </li>
-                    ))}
+                    {recipeIngredients &&
+                      recipeIngredients.map((ingredient, index) => (
+                        <li
+                          key={index}
+                          className="flex items-center justify-between border-b border-gray-100 py-2 last:border-b-0"
+                        >
+                          <span className="text-gray-900">
+                            {ingredient.name}
+                          </span>
+                          <span className="text-gray-600">
+                            {ingredient.measure}
+                          </span>
+                        </li>
+                      ))}
                   </ul>
                 </div>
               </div>
@@ -104,16 +107,17 @@ function Recipe() {
                     Instructions
                   </h2>
                   <ol className="space-y-4">
-                    {instructions?.map((instruction, index) => (
-                      <li key={index} className="flex gap-4">
-                        <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-emerald-600 text-sm font-semibold text-white">
-                          {index + 1}
-                        </span>
-                        <p className="leading-relaxed text-gray-700">
-                          {instruction}
-                        </p>
-                      </li>
-                    ))}
+                    {instructions &&
+                      instructions.map((instruction, index) => (
+                        <li key={index} className="flex gap-4">
+                          <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-emerald-600 text-sm font-semibold text-white">
+                            {index + 1}
+                          </span>
+                          <p className="leading-relaxed text-gray-700">
+                            {instruction}
+                          </p>
+                        </li>
+                      ))}
                   </ol>
                 </div>
               </div>

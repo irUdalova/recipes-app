@@ -7,7 +7,7 @@ type RecipeImageParam = {
 };
 
 export function RecipeImage({ path, className, title }: RecipeImageParam) {
-  const fallbackUrl = "assets/img/no-image.png";
+  const fallbackUrl = "/assets/img/no-image.png";
   const [imgUrl, setImgUrl] = useState(path);
   return (
     <img
