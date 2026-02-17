@@ -11,7 +11,9 @@ import { Pagination } from "../../components/Pagination";
 import type { TRecipeData } from "../../hooks/useRecipes";
 import { Input } from "../../components/Input";
 import useDebounce from "../../hooks/useDebounce";
-import { Recipe } from "../../components/recipe";
+import { Recipe } from "../../components/Recipe";
+import { RecipeSkeleton } from "../../loader/RecipeSkeleton";
+import { ErrorState } from "../../components/ErrorState";
 
 export const Route = createFileRoute({
   validateSearch: (search) => searchParametersSchema.parse(search),
@@ -33,15 +35,31 @@ function Recipes() {
   //to control likes
   const likedRecipes = useLikedRecipesContext();
 
-  const { data: allCategories } = useQuery(getAllCategoriesQueryOptions);
-  const { data: searchRecipes } = useQuery({
+  const { data: allCategories, isLoading: isCategoriesLoading } = useQuery(
+    getAllCategoriesQueryOptions,
+  );
+  const {
+    data: searchRecipes,
+    isLoading: isSearchLoading,
+    isFetching: isSearchFetching,
+    isError: isSearchError,
+  } = useQuery({
     ...searchByNameQueryOptions(debouncedSearchValue),
     enabled: !categorySearch,
   });
 
-  const { data: filterRecipes } = useQuery(
-    filterByCategoryQueryOptions(categorySearch),
-  );
+  const {
+    data: filterRecipes,
+    isLoading: isFilterLoading,
+    isFetching: isFilterFetching,
+    isError: isFilterError,
+  } = useQuery(filterByCategoryQueryOptions(categorySearch));
+
+  const isRecipesLoading = categorySearch ? isFilterLoading : isSearchLoading;
+  const isRecipesFetching = categorySearch
+    ? isFilterFetching
+    : isSearchFetching;
+  const isRecipesError = categorySearch ? isFilterError : isSearchError;
 
   const recipes = categorySearch ? filterRecipes : searchRecipes;
 
@@ -58,6 +76,8 @@ function Recipes() {
     const startIndex = (currentPage - 1) * recipesPerPage;
     currentRecipes = recipes.slice(startIndex, startIndex + recipesPerPage);
   }
+
+  if (isRecipesError) return <ErrorState />;
 
   return (
     <>
@@ -99,60 +119,78 @@ function Recipes() {
               className="py-3 pl-10 text-lg"
             />
           </div>
-
           {/* Category Filters */}
-          <div className="mb-8 flex flex-wrap gap-4">
-            {
-              <Button
-                variant={categorySearch ? "outline" : "active"}
-                className={`transition ${isSearchMode ? "opacity-30 hover:opacity-100" : "opacity-100"} `}
-                onClick={() =>
-                  navigate({
-                    to: "/recipes",
-                  })
-                }
-              >
-                Popular
-              </Button>
-            }
-            {allCategories &&
-              allCategories.map((item) => (
+          {isCategoriesLoading ? (
+            <div className="mb-8 h-24 w-full animate-pulse rounded bg-gray-200" />
+          ) : (
+            <div className="mb-8 flex flex-wrap gap-4">
+              {
                 <Button
-                  key={item.idCategory}
-                  variant={
-                    categorySearch === item.strCategory ? "active" : "outline"
-                  }
+                  variant={categorySearch ? "outline" : "active"}
                   className={`transition ${isSearchMode ? "opacity-30 hover:opacity-100" : "opacity-100"} `}
-                  onClick={() => {
+                  onClick={() =>
                     navigate({
-                      search: {
-                        category: item.strCategory,
-                        page: 1,
-                      },
-                    });
-                  }}
+                      to: "/recipes",
+                    })
+                  }
                 >
-                  {item.strCategory}
+                  Popular
                 </Button>
-              ))}
-          </div>
-
+              }
+              {allCategories &&
+                allCategories.map((item) => (
+                  <Button
+                    key={item.idCategory}
+                    variant={
+                      categorySearch === item.strCategory ? "active" : "outline"
+                    }
+                    className={`transition ${isSearchMode ? "opacity-30 hover:opacity-100" : "opacity-100"} `}
+                    onClick={() => {
+                      navigate({
+                        search: {
+                          category: item.strCategory,
+                          page: 1,
+                        },
+                      });
+                    }}
+                  >
+                    {item.strCategory}
+                  </Button>
+                ))}
+            </div>
+          )}
           {query && (
             <div className="mb-8">
               Search results for
               <span className="pl-2 font-bold text-emerald-600">"{query}"</span>
             </div>
           )}
-          <div className="mb-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {currentRecipes &&
-              currentRecipes.map((item) => (
-                <Recipe
-                  key={item.idMeal}
-                  recipeData={item}
-                  likedRecipes={likedRecipes}
-                />
-              ))}
+
+          <div
+            className={
+              isRecipesFetching ? "pointer-events-none opacity-50" : ""
+            }
+          >
+            {isRecipesLoading ? (
+              <div className="mb-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                {Array.from({ length: 12 }).map((_, index) => (
+                  <RecipeSkeleton key={index} />
+                ))}
+              </div>
+            ) : (
+              <div className="mb-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                {currentRecipes &&
+                  currentRecipes.map((item) => (
+                    <Recipe
+                      key={item.idMeal}
+                      recipeData={item}
+                      likedRecipes={likedRecipes}
+                    />
+                  ))}
+              </div>
+            )}
           </div>
+
           <Pagination
             totalPages={totalPages}
             currentPage={currentPage}

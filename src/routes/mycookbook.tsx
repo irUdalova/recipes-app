@@ -5,7 +5,9 @@ import { Icon } from "../components/Icon";
 import { Button } from "../components/Button";
 import { useState } from "react";
 import { extractIngredients, type Ingredient } from "../helper/normalizeData";
-import { Recipe } from "../components/recipe";
+import { Recipe } from "../components/Recipe";
+import { RecipeSkeleton } from "../loader/RecipeSkeleton";
+import { ErrorState } from "../components/ErrorState";
 
 export const Route = createFileRoute({
   component: MyCookbook,
@@ -22,9 +24,13 @@ function MyCookbook() {
     queries: liked.map((id) => getRecipeQueryOptions(id)),
   });
 
+  // data format:
   // recipeQueries = [
   //   { data, isLoading, error }, ...
   // ]
+
+  const isLoading = recipeQueries.some((q) => q.isLoading);
+  const isError = recipeQueries.some((q) => q.isError);
 
   const normalizedRecipeData = recipeQueries
     .map((query) => {
@@ -75,6 +81,8 @@ function MyCookbook() {
 
   const ingredientsOverview = aggregateIngredients();
 
+  if (isError) return <ErrorState />;
+
   return (
     <div className="min-h-screen bg-gray-50 px-4 py-8">
       <div className="mx-auto max-w-6xl">
@@ -109,22 +117,31 @@ function MyCookbook() {
               <h2 className="mb-6 text-2xl font-bold text-gray-900">
                 Liked Recipes
               </h2>
-              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-                {recipeQueries.map((query, index) => {
-                  if (query.isLoading) return <p key={index}>Loading...</p>;
-                  if (!query.data) return null;
 
-                  return (
-                    <Recipe
-                      key={query.data.idMeal}
-                      recipeData={query.data}
-                      likedRecipes={likedRecipes}
-                      onMouseEnter={() => setHoveredRecipe(query.data.idMeal)}
-                      onMouseLeave={() => setHoveredRecipe(null)}
-                    />
-                  );
-                })}
-              </div>
+              {isLoading ? (
+                <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                  {Array.from({ length: 12 }).map((_, index) => (
+                    <RecipeSkeleton key={index} />
+                  ))}
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                  {recipeQueries.map((query, index) => {
+                    if (query.isLoading) return <RecipeSkeleton key={index} />;
+                    if (!query.data) return null;
+
+                    return (
+                      <Recipe
+                        key={query.data.idMeal}
+                        recipeData={query.data}
+                        likedRecipes={likedRecipes}
+                        onMouseEnter={() => setHoveredRecipe(query.data.idMeal)}
+                        onMouseLeave={() => setHoveredRecipe(null)}
+                      />
+                    );
+                  })}
+                </div>
+              )}
             </div>
 
             {/* Ingredients Overview */}

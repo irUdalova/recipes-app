@@ -9,6 +9,8 @@ import {
 } from "../../helper/normalizeData";
 import { Button } from "../../components/Button";
 import { Icon } from "../../components/Icon";
+import { RecipePageSkeleton } from "../../loader/RecipePageSkeleton";
+import { ErrorState } from "../../components/ErrorState";
 
 export const Route = createFileRoute({
   component: Recipe,
@@ -17,7 +19,11 @@ export const Route = createFileRoute({
 function Recipe() {
   const { recipeId } = Route.useParams();
   const { isLiked, toggleLike } = useLikedRecipesContext();
-  const { data: recipe, isLoading } = useQuery(getRecipeQueryOptions(recipeId));
+  const {
+    data: recipe,
+    isLoading,
+    isError,
+  } = useQuery(getRecipeQueryOptions(recipeId));
 
   //normalize data recipe - extract ingredients and measurements
   let recipeIngredients;
@@ -27,7 +33,8 @@ function Recipe() {
     instructions = normalizeInstructions(recipe.strInstructions);
   }
 
-  if (isLoading) return <div>Loading...</div>;
+  if (isLoading) return <RecipePageSkeleton />;
+  if (isError) return <ErrorState />;
 
   return (
     <>
@@ -37,16 +44,10 @@ function Recipe() {
             {/* Header */}
             <div className="mb-8">
               <div className="mb-3 flex gap-2">
-                <div
-                  className="focus:ring-ring inline-flex items-center rounded-full border border-transparent bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-800 transition-colors focus:ring-2 focus:ring-offset-2 focus:outline-hidden"
-                  data-v0-t="badge"
-                >
+                <div className="focus:ring-ring inline-flex items-center rounded-full border border-transparent bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-800 transition-colors focus:ring-2 focus:ring-offset-2 focus:outline-hidden">
                   {recipe.strCategory}
                 </div>
-                <div
-                  className="focus:ring-ring text-foreground inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:ring-2 focus:ring-offset-2 focus:outline-hidden"
-                  data-v0-t="badge"
-                >
+                <div className="focus:ring-ring text-foreground inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:ring-2 focus:ring-offset-2 focus:outline-hidden">
                   {recipe.strArea}
                 </div>
               </div>

@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useRecipes, type RecepieCardParam } from "../hooks/useRecipes";
 import { LikeButton } from "./LikeButton";
 import { RecipeImage } from "./RecipeImage";
+import { RecipeSkeleton } from "../loader/RecipeSkeleton";
 
 export function Recipe({
   recipeData,
@@ -12,7 +13,7 @@ export function Recipe({
   const { isLiked, toggleLike } = likedRecipes;
   const { data: recipe, isLoading } = useRecipes(recipeData);
 
-  if (isLoading) return <div>Loading...</div>;
+  if (isLoading) return <RecipeSkeleton />;
 
   return (
     <>
@@ -49,16 +50,10 @@ export function Recipe({
             </div>
             <div className="absolute right-0 bottom-0 left-0 p-6">
               <div className="mb-3 flex gap-2">
-                <div
-                  className="focus:ring-ring inline-flex items-center rounded-full border border-transparent bg-white px-2.5 py-0.5 text-xs font-semibold text-gray-900 transition-colors focus:ring-2 focus:ring-offset-2 focus:outline-hidden"
-                  data-v0-t="badge"
-                >
+                <div className="focus:ring-ring inline-flex items-center rounded-full border border-transparent bg-white px-2.5 py-0.5 text-xs font-semibold text-gray-900 transition-colors focus:ring-2 focus:ring-offset-2 focus:outline-hidden">
                   {recipe.strCategory}
                 </div>
-                <div
-                  className="focus:ring-ring text-foreground text-whitetransition-colors inline-flex items-center rounded-full border border-white px-2.5 py-0.5 text-xs font-semibold text-white focus:ring-2 focus:ring-offset-2 focus:outline-hidden"
-                  data-v0-t="badge"
-                >
+                <div className="focus:ring-ring text-foreground text-whitetransition-colors inline-flex items-center rounded-full border border-white px-2.5 py-0.5 text-xs font-semibold text-white focus:ring-2 focus:ring-offset-2 focus:outline-hidden">
                   {recipe.strArea}
                 </div>
               </div>

@@ -3,7 +3,9 @@ import { useRandomRecipes } from "../hooks/useRandomRecipes";
 import { Icon } from "../components/Icon";
 import type { TRecipe } from "../api/getRecipe";
 import { useLikedRecipesContext } from "../hooks/useLikedRecipes";
-import { Recipe } from "../components/recipe";
+import { Recipe } from "../components/Recipe";
+import { RecipeSkeleton } from "../loader/RecipeSkeleton";
+import { ErrorState } from "../components/ErrorState";
 
 export const Route = createFileRoute({
   component: Index,
@@ -17,13 +19,12 @@ function Index() {
   const isLoading = randomQueries.some((q) => q.isLoading);
   const isError = randomQueries.some((q) => q.isError);
 
-  if (isLoading) return <div>Loading random recipes…</div>;
-  if (isError) return <div>Something went wrong</div>;
-
   const randomRecipes = randomQueries.map((q) => q.data).filter(Boolean);
   const safeRandomRecipes = randomRecipes.filter(
     (recipe): recipe is TRecipe => recipe !== undefined,
   );
+
+  if (isError) return <ErrorState />;
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -133,15 +134,21 @@ function Index() {
       </section>
 
       {/* Today's Inspiration Section */}
-      {safeRandomRecipes.length > 0 && (
-        <section className="px-4 py-20">
-          <div className="mx-auto max-w-6xl">
-            <h2 className="mb-4 text-center text-3xl font-bold text-gray-900">
-              Today&apos;s Inspiration
-            </h2>
-            <p className="mx-auto mb-12 max-w-xl text-center text-gray-500">
-              Not sure what to cook? Let these recipes spark your creativity.
-            </p>
+      <section className="px-4 py-20">
+        <div className="mx-auto max-w-6xl">
+          <h2 className="mb-4 text-center text-3xl font-bold text-gray-900">
+            Today&apos;s Inspiration
+          </h2>
+          <p className="mx-auto mb-12 max-w-xl text-center text-gray-500">
+            Not sure what to cook? Let these recipes spark your creativity.
+          </p>
+          {isLoading ? (
+            <div className="grid gap-6 md:grid-cols-3">
+              {Array.from({ length: 3 }).map((_, index) => (
+                <RecipeSkeleton key={index} />
+              ))}
+            </div>
+          ) : safeRandomRecipes.length > 0 ? (
             <div className="grid gap-6 md:grid-cols-3">
               {safeRandomRecipes.map((recipe) => (
                 <Recipe
@@ -151,9 +158,11 @@ function Index() {
                 />
               ))}
             </div>
-          </div>
-        </section>
-      )}
+          ) : (
+            <p className="text-center text-gray-500">No recipes found.</p>
+          )}
+        </div>
+      </section>
     </div>
   );
 }
