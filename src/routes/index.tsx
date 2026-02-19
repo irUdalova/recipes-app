@@ -60,7 +60,7 @@ function Index() {
           </h1>
           <p className="mx-auto mb-10 max-w-2xl text-lg text-pretty text-gray-200 md:text-xl">
             Explore thousands of delicious recipes from around the world. Save
-            your favorites, check ingredient lists, and cook with confidence.”
+            your favorites, check ingredient lists, and cook with confidence.
           </p>
           <Button
             variant={"active"}
@@ -94,8 +94,8 @@ function Index() {
                 1. Explore & Search
               </h3>
               <p className="text-gray-600">
-                Browse thousands of recipes or search by name, category, or
-                cuisine type.
+                Browse a wide collection of recipes or search by name and
+                category.
               </p>
             </div>
             <div className="text-center">
@@ -110,8 +110,8 @@ function Index() {
                 2. Save Favorites
               </h3>
               <p className="text-gray-600">
-                Add recipes to your Kitchen to keep track of meals you want to
-                cook.
+                Save recipes to your personal cookbook to easily keep track of
+                favorites.
               </p>
             </div>
             <div className="text-center">

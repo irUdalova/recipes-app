@@ -2,7 +2,7 @@ type MealApi = {
   [key: string]: string | null;
 };
 
-type Ingredient = {
+export type Ingredient = {
   name: string;
   measure: string;
 };

@@ -93,7 +93,7 @@ function MyCookbook() {
               <Icon name="box" className="mx-auto h-16 w-16" size="62" />
             </div>
             <h2 className="mb-4 text-2xl font-semibold text-gray-600">
-              Your cookbook is empty
+              Your Cookbook is empty
             </h2>
             <p className="mb-6 text-gray-500">
               Start adding recipes to build your collection!
