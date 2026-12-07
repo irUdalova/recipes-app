@@ -2,7 +2,7 @@
 
 **Live demo:** https://recipes-app-demo.netlify.app
 
-![Recipes App: three screens showing a recipe page, the home page, and the saved recipes page](docs/ra-screen.webp)
+![Recipes App: three screens showing the recipe search page, the home page, and the saved recipes page](docs/ra-screen.webp)
 
 A single-page application for exploring recipes, filtering them by category, and saving favourites locally.
 
